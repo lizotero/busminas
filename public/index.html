@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Buscaminas 1v1 — Conquista y Carrera</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
+
 <body>
   <div class="app">
     <header class="topbar">
@@ -31,13 +33,7 @@
     <main id="lobby-view" class="lobby">
       <div class="card lobby-name-card">
         <label for="player-name">Tu apodo</label>
-        <input
-          id="player-name"
-          type="text"
-          maxlength="18"
-          placeholder="Ej. Alex"
-          autocomplete="off"
-        />
+        <input id="player-name" type="text" maxlength="18" placeholder="Ej. Alex" autocomplete="off" />
       </div>
 
       <div class="lobby-grid">
@@ -65,18 +61,13 @@
           <p id="join-card-subtitle" class="muted">Ingresa el código de 4 letras que te compartió tu amigo.</p>
           <div id="join-code-group">
             <label for="join-code-input">Código de sala</label>
-            <input
-              id="join-code-input"
-              type="text"
-              maxlength="4"
-              placeholder="ABCD"
-              autocomplete="off"
-            />
+            <input id="join-code-input" type="text" maxlength="4" placeholder="ABCD" autocomplete="off" />
           </div>
           <button id="join-room-btn" class="btn btn-accent" type="button">
             Entrar a jugar
           </button>
-          <button id="back-to-lobby-btn" class="btn btn-secondary hidden" type="button" style="width: 100%; margin-top: 10px;">
+          <button id="back-to-lobby-btn" class="btn btn-secondary hidden" type="button"
+            style="width: 100%; margin-top: 10px;">
             Crear mi propia sala
           </button>
         </section>
@@ -115,7 +106,8 @@
         <div class="match-timer-box">
           <span class="timer-label">TIEMPO</span>
           <span id="match-timer" class="timer-value">00:00</span>
-          <button id="flag-mode-btn" class="btn btn-flag-toggle" type="button" title="Alternar modo bandera para clic normal">
+          <button id="flag-mode-btn" class="btn btn-flag-toggle" type="button"
+            title="Alternar modo bandera para clic normal">
             🚩 Bandera: OFF
           </button>
         </div>
@@ -139,7 +131,7 @@
       </section>
 
       <!-- Freeze & Emotes Bar -->
-      <div class="action-bar">
+      <div class="action-bar hidden">
         <div id="freeze-banner" class="freeze-banner hidden">
           🧊 ¡Pisaste una mina! Congelado por <strong id="freeze-seconds">5</strong>s
         </div>
@@ -174,7 +166,8 @@
       </div>
 
       <p class="controls-hint">
-        Clic izquierdo: abrir casilla (o clic en un número ya abierto para despejar vecinas) · Clic derecho: poner/quitar bandera 🚩
+        Clic izquierdo: abrir casilla (o clic en un número ya abierto para despejar vecinas) · Clic derecho:
+        poner/quitar bandera 🚩
       </p>
     </main>
   </div>
@@ -182,4 +175,5 @@
   <script src="/socket.io/socket.io.js"></script>
   <script src="/client.js"></script>
 </body>
+
 </html>
