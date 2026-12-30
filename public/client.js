@@ -9,6 +9,12 @@ const roomCodeDisplay = document.getElementById('room-code-display');
 const copyLinkBtn = document.getElementById('copy-link-btn');
 
 const playerNameInput = document.getElementById('player-name');
+const createRoomCard = document.getElementById('create-room-card');
+const joinRoomCard = document.getElementById('join-room-card');
+const joinCardTitle = document.getElementById('join-card-title');
+const joinCardSubtitle = document.getElementById('join-card-subtitle');
+const joinCodeGroup = document.getElementById('join-code-group');
+const backToLobbyBtn = document.getElementById('back-to-lobby-btn');
 const modeSelect = document.getElementById('mode-select');
 const difficultySelect = document.getElementById('difficulty-select');
 const createRoomBtn = document.getElementById('create-room-btn');
@@ -58,12 +64,29 @@ let matchStartedAt = null;
 let cellElements = [];
 let cellState = []; // 'hidden' | 'revealed' | 'flagged'
 
-// Pre-fill room code if present in URL (?room=ABCD)
+// Pre-fill room code if present in URL (?room=ABCD) and simplify lobby for invited guest
 const urlParams = new URLSearchParams(window.location.search);
 const roomFromUrl = urlParams.get('room');
-if (roomFromUrl) {
-  joinCodeInput.value = roomFromUrl.toUpperCase().slice(0, 4);
+const cleanInviteCode = roomFromUrl ? roomFromUrl.trim().toUpperCase().slice(0, 4) : '';
+if (cleanInviteCode.length === 4) {
+  joinCodeInput.value = cleanInviteCode;
+  createRoomCard.classList.add('hidden');
+  joinCodeGroup.classList.add('hidden');
+  joinCardTitle.textContent = `Invitación a la sala ${cleanInviteCode}`;
+  joinCardSubtitle.textContent = 'Escribe tu apodo arriba y pulsa Entrar para comenzar la partida.';
+  backToLobbyBtn.classList.remove('hidden');
+  playerNameInput.focus();
 }
+
+backToLobbyBtn.addEventListener('click', () => {
+  window.location.href = '/';
+});
+
+playerNameInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && cleanInviteCode.length === 4) {
+    joinRoomBtn.click();
+  }
+});
 
 function showError(msg) {
   lobbyError.textContent = msg;

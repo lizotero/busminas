@@ -41,7 +41,7 @@
       </div>
 
       <div class="lobby-grid">
-        <section class="card">
+        <section id="create-room-card" class="card">
           <h2>Crear partida</h2>
           <p class="muted">Genera una sala y comparte el código o enlace con tu rival.</p>
           <label for="mode-select">Modo de juego</label>
@@ -60,19 +60,24 @@
           </button>
         </section>
 
-        <section class="card">
-          <h2>Unirse a sala</h2>
-          <p class="muted">Ingresa el código de 4 letras que te compartió tu amigo.</p>
-          <label for="join-code-input">Código de sala</label>
-          <input
-            id="join-code-input"
-            type="text"
-            maxlength="4"
-            placeholder="ABCD"
-            autocomplete="off"
-          />
+        <section id="join-room-card" class="card">
+          <h2 id="join-card-title">Unirse a sala</h2>
+          <p id="join-card-subtitle" class="muted">Ingresa el código de 4 letras que te compartió tu amigo.</p>
+          <div id="join-code-group">
+            <label for="join-code-input">Código de sala</label>
+            <input
+              id="join-code-input"
+              type="text"
+              maxlength="4"
+              placeholder="ABCD"
+              autocomplete="off"
+            />
+          </div>
           <button id="join-room-btn" class="btn btn-accent" type="button">
             Entrar a jugar
+          </button>
+          <button id="back-to-lobby-btn" class="btn btn-secondary hidden" type="button" style="width: 100%; margin-top: 10px;">
+            Crear mi propia sala
           </button>
         </section>
       </div>
